@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="presentation.controllers.ShowExplorerController"
+      spacing="12"
+      styleClass="content-pane"
+      stylesheets="@../styles.css">
+    <Label styleClass="view-title" text="Explorer Details"/>
+    <GridPane hgap="12" vgap="8">
+        <Label text="Id:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="idValueLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="nameValueLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Current Planet:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="currentPlanetValueLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+    <Button onAction="#handleBackButton" styleClass="button-secondary" text="Back to Explorer List"/>
+    <Label fx:id="statusLabel" styleClass="status-text" text=""/>
+</VBox>

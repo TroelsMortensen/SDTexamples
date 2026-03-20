@@ -1,0 +1,55 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.content-pane {
+    -fx-padding: 20;
+    -fx-spacing: 10;
+}
+
+.nav-bar {
+    -fx-padding: 10;
+    -fx-spacing: 6;
+}
+
+.nav-button {
+    -fx-padding: 6 12 6 12;
+}
+
+.nav-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.view-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.muted-text {
+    -fx-opacity: 0.8;
+}
+
+.feature-item {
+    -fx-font-size: 14px;
+}
+
+.button-primary {
+    -fx-font-weight: bold;
+}
+
+.button-secondary {
+}
+
+.status-bar {
+    -fx-padding: 8 10 8 10;
+}
+
+.status-text {
+    -fx-font-size: 12px;
+}

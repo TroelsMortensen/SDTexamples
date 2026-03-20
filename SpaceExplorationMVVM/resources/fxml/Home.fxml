@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      alignment="CENTER" spacing="14"
+      styleClass="content-pane"
+      stylesheets="@../styles.css">
+    <Region VBox.vgrow="ALWAYS"/>
+    <Label styleClass="view-title" text="Space Exploration Console-to-MVVM Demo"/>
+    <Label styleClass="muted-text" text="Single-view JavaFX app with ViewManager + ControllerFactory + AppContext"/>
+    <Label styleClass="section-title" text="Example features"/>
+    <Label styleClass="feature-item" text="- Add planet (MVVM form validation)"/>
+    <Label styleClass="feature-item" text="- List planets and open selected details (argument passing)"/>
+    <Label styleClass="feature-item" text="- Add/list explorers with detail navigation"/>
+    <Region VBox.vgrow="ALWAYS"/>
+</VBox>

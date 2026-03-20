@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="presentation.controllers.AddPlanetController"
+      spacing="12"
+      styleClass="content-pane"
+      stylesheets="@../styles.css">
+    <Label styleClass="view-title" text="Add Planet"/>
+    <GridPane hgap="10" vgap="10">
+        <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="nameField" promptText="Kepler-442b" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Climate:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="climateField" promptText="Temperate" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="Distance (AU):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="distanceField" promptText="0.409" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label text="Attributes:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <HBox spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <CheckBox fx:id="atmosphereCheckBox" text="Has atmosphere"/>
+            <CheckBox fx:id="lifeCheckBox" text="Has life"/>
+        </HBox>
+    </GridPane>
+    <HBox spacing="10">
+        <Button fx:id="addButton" onAction="#handleAddButton" styleClass="button-primary" text="Add Planet"/>
+        <Button onAction="#handleCancelButton" styleClass="button-secondary" text="Cancel"/>
+    </HBox>
+    <Label fx:id="statusLabel" styleClass="status-text" text=""/>
+</VBox>

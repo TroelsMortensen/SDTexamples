@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="presentation.controllers.PlanetMenuController"
+      alignment="CENTER" spacing="12"
+      styleClass="content-pane"
+      stylesheets="@../styles.css">
+    <Label styleClass="view-title" text="Planet Management"/>
+    <Label styleClass="muted-text" text="Choose one of the demo actions below"/>
+    <Button onAction="#handleAddPlanetButton" prefWidth="240" styleClass="button-primary" text="Add Planet"/>
+    <Button onAction="#handleListPlanetsButton" prefWidth="240" styleClass="button-primary" text="List Planets"/>
+    <Button onAction="#handleBackToHomeButton" prefWidth="240" styleClass="button-secondary" text="Back to Home"/>
+</VBox>
