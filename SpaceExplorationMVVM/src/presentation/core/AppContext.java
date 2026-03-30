@@ -2,12 +2,12 @@ package presentation.core;
 
 import business.services.ExplorerService;
 import business.services.PlanetService;
-import persistence.dao.ExplorerDAO;
-import persistence.dao.FileExplorerDAO;
-import persistence.dao.FilePlanetDAO;
-import persistence.dao.PlanetDAO;
-import persistence.uow.FileUnitOfWork;
-import persistence.uow.UnitOfWork;
+import persistence.interfaces.ExplorerDAO;
+import persistence.filebased.dao.FileExplorerDAO;
+import persistence.filebased.dao.FilePlanetDAO;
+import persistence.interfaces.PlanetDAO;
+import persistence.filebased.uow.FileUnitOfWork;
+import persistence.interfaces.UnitOfWork;
 import presentation.viewmodels.AddExplorerViewModel;
 import presentation.viewmodels.AddPlanetViewModel;
 import presentation.viewmodels.ListExplorersViewModel;
@@ -15,85 +15,106 @@ import presentation.viewmodels.ListPlanetsViewModel;
 import presentation.viewmodels.ShowExplorerViewModel;
 import presentation.viewmodels.ShowPlanetViewModel;
 
-public class AppContext {
+public class AppContext
+{
     private static AppContext instance;
 
-    private AppContext() {
+    private AppContext()
+    {
         // Intentionally empty. Object graph is created per request.
     }
 
-    public static AppContext getInstance() {
-        if (instance == null) {
+    public static AppContext getInstance()
+    {
+        if (instance == null)
+        {
             instance = new AppContext();
         }
         return instance;
     }
 
-    public AddPlanetViewModel getAddPlanetViewModel() {
+    public AddPlanetViewModel getAddPlanetViewModel()
+    {
         return createAddPlanetViewModel();
     }
 
-    public ListPlanetsViewModel getListPlanetsViewModel() {
+    public ListPlanetsViewModel getListPlanetsViewModel()
+    {
         return createListPlanetsViewModel();
     }
 
-    public ShowPlanetViewModel getShowPlanetViewModel() {
+    public ShowPlanetViewModel getShowPlanetViewModel()
+    {
         return createShowPlanetViewModel();
     }
 
-    public AddExplorerViewModel getAddExplorerViewModel() {
+    public AddExplorerViewModel getAddExplorerViewModel()
+    {
         return createAddExplorerViewModel();
     }
 
-    public ListExplorersViewModel getListExplorersViewModel() {
+    public ListExplorersViewModel getListExplorersViewModel()
+    {
         return createListExplorersViewModel();
     }
 
-    public ShowExplorerViewModel getShowExplorerViewModel() {
+    public ShowExplorerViewModel getShowExplorerViewModel()
+    {
         return createShowExplorerViewModel();
     }
 
-    private AddPlanetViewModel createAddPlanetViewModel() {
+    private AddPlanetViewModel createAddPlanetViewModel()
+    {
         return new AddPlanetViewModel(createPlanetService());
     }
 
-    private ListPlanetsViewModel createListPlanetsViewModel() {
+    private ListPlanetsViewModel createListPlanetsViewModel()
+    {
         return new ListPlanetsViewModel();
     }
 
-    private ShowPlanetViewModel createShowPlanetViewModel() {
+    private ShowPlanetViewModel createShowPlanetViewModel()
+    {
         return new ShowPlanetViewModel();
     }
 
-    private AddExplorerViewModel createAddExplorerViewModel() {
+    private AddExplorerViewModel createAddExplorerViewModel()
+    {
         return new AddExplorerViewModel(createExplorerService());
     }
 
-    private ListExplorersViewModel createListExplorersViewModel() {
+    private ListExplorersViewModel createListExplorersViewModel()
+    {
         return new ListExplorersViewModel();
     }
 
-    private ShowExplorerViewModel createShowExplorerViewModel() {
+    private ShowExplorerViewModel createShowExplorerViewModel()
+    {
         return new ShowExplorerViewModel();
     }
 
-    private PlanetService createPlanetService() {
+    private PlanetService createPlanetService()
+    {
         return new PlanetService(createPlanetDAO(), createUnitOfWork());
     }
 
-    private ExplorerService createExplorerService() {
+    private ExplorerService createExplorerService()
+    {
         return new ExplorerService(createExplorerDAO(), createUnitOfWork());
     }
 
-    private PlanetDAO createPlanetDAO() {
-        return new FilePlanetDAO();
+    private PlanetDAO createPlanetDAO()
+    {
+        return new FilePlanetDAO((FileUnitOfWork) createUnitOfWork());
     }
 
-    private ExplorerDAO createExplorerDAO() {
-        return new FileExplorerDAO();
+    private ExplorerDAO createExplorerDAO()
+    {
+        return new FileExplorerDAO((FileUnitOfWork) createUnitOfWork());
     }
 
-    private UnitOfWork createUnitOfWork() {
-        return new FileUnitOfWork();
+    private UnitOfWork createUnitOfWork()
+    {
+        return new FileUnitOfWork("data");
     }
 }

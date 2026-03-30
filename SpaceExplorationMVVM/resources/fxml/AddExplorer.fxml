@@ -17,8 +17,6 @@
     <GridPane hgap="10" vgap="10">
         <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
         <TextField fx:id="nameField" promptText="Commander Vega" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-        <Label text="Current planet:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-        <TextField fx:id="currentPlanetField" promptText="Kepler-442b" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
     </GridPane>
     <HBox spacing="10">
         <Button fx:id="addButton" onAction="#handleAddButton" styleClass="button-primary" text="Add Explorer"/>

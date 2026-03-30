@@ -12,8 +12,6 @@ public class AddExplorerController {
     @FXML
     private TextField nameField;
     @FXML
-    private TextField currentPlanetField;
-    @FXML
     private Label statusLabel;
     @FXML
     private Button addButton;
@@ -25,7 +23,6 @@ public class AddExplorerController {
     @FXML
     private void initialize() {
         nameField.textProperty().bindBidirectional(viewModel.nameProperty());
-        currentPlanetField.textProperty().bindBidirectional(viewModel.currentPlanetNameProperty());
         statusLabel.textProperty().bind(viewModel.statusMessageProperty());
         addButton.disableProperty().bind(viewModel.canAddProperty().not());
     }
