@@ -6,7 +6,6 @@ public class Product {
 
     public Product(String name, double price) {
         // Applying the Guard Pattern
-        Guard.againstEmptyString(name, "Product Name");
         Guard.againstNegative(price, "Product Price");
 
         this.name = name;
