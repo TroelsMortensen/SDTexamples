@@ -23,57 +23,68 @@ public class FileUnitOfWork implements UnitOfWork
     private List<Planet> planets;
     private List<Explorer> explorers;
 
-
-    public FileUnitOfWork(String directoryPath) {
+    public FileUnitOfWork(String directoryPath)
+    {
+        if (!directoryPath.endsWith("/"))
+        {
+            directoryPath = directoryPath + "/";
+        }
         this.directoryPath = directoryPath;
         ensureFilesExist(getPlanetsFilePath(), getExplorersFilePath());
     }
 
     @Override
-    public void beginTransaction() {
+    public void beginTransaction()
+    {
         clearCache();
     }
 
     @Override
-    public void commit() {
-        synchronized (FILE_WRITE_LOCK) {
-            writeAllLines(
-                getPlanetsFilePath(),
-                getPlanets().stream().map(PSVConverter::toPSV).collect(Collectors.toList())
-            );
-            writeAllLines(
-                getExplorersFilePath(),
-                getExplorers().stream().map(PSVConverter::toPSV).collect(Collectors.toList())
-            );
+    public void commit()
+    {
+        synchronized (FILE_WRITE_LOCK)
+        {
+            writeAllLines(getPlanetsFilePath(),
+                getPlanets().stream().map(PSVConverter::toPSV).collect(Collectors.toList()));
+            writeAllLines(getExplorersFilePath(),
+                getExplorers().stream().map(PSVConverter::toPSV).collect(Collectors.toList()));
             clearCache();
         }
     }
 
     @Override
-    public void rollback() {
+    public void rollback()
+    {
         clearCache();
     }
 
-    public List<Planet> getPlanets() {
-        if (planets == null) {
+    public List<Planet> getPlanets()
+    {
+        if (planets == null)
+        {
             planets = loadPlanetsFromFile();
         }
         return planets;
     }
 
-    public List<Explorer> getExplorers() {
-        if (explorers == null) {
+    public List<Explorer> getExplorers()
+    {
+        if (explorers == null)
+        {
             explorers = loadExplorersFromFile();
         }
         return explorers;
     }
 
-    private List<Planet> loadPlanetsFromFile() {
+    private List<Planet> loadPlanetsFromFile()
+    {
         List<String> lines = readAllLines(getPlanetsFilePath());
         List<Planet> result = new ArrayList<>();
 
-        for (String line : lines) {
-            if (!line.trim().isEmpty()) {
+        for (String line : lines)
+        {
+            if (!line.trim().isEmpty())
+            {
                 result.add(PSVConverter.planetFromPSV(line));
             }
         }
@@ -81,12 +92,15 @@ public class FileUnitOfWork implements UnitOfWork
         return result;
     }
 
-    private List<Explorer> loadExplorersFromFile() {
+    private List<Explorer> loadExplorersFromFile()
+    {
         List<String> lines = readAllLines(getExplorersFilePath());
         List<Explorer> result = new ArrayList<>();
 
-        for (String line : lines) {
-            if (!line.trim().isEmpty()) {
+        for (String line : lines)
+        {
+            if (!line.trim().isEmpty())
+            {
                 result.add(PSVConverter.explorerFromPSV(line));
             }
         }
@@ -94,53 +108,72 @@ public class FileUnitOfWork implements UnitOfWork
         return result;
     }
 
-    private List<String> readAllLines(String filePath) {
-        try {
+    private List<String> readAllLines(String filePath)
+    {
+        try
+        {
             return Files.readAllLines(Paths.get(filePath));
-        } catch (IOException e) {
+        }
+        catch (IOException e)
+        {
             throw new RuntimeException("Failed to read from file: " + filePath, e);
         }
     }
 
-    private void writeAllLines(String filePath, List<String> lines) {
-        try {
+    private void writeAllLines(String filePath, List<String> lines)
+    {
+        try
+        {
             Files.write(Paths.get(filePath), lines);
-        } catch (IOException e) {
+        }
+        catch (IOException e)
+        {
             throw new RuntimeException("Failed to write to file: " + filePath, e);
         }
     }
 
-    private void clearCache() {
+    private void clearCache()
+    {
         planets = null;
         explorers = null;
     }
 
-    private void ensureFileExists(String filePath) {
-        try {
+    private void ensureFileExists(String filePath)
+    {
+        try
+        {
             Path path = Paths.get(filePath);
-            if (!Files.exists(path)) {
+            if (!Files.exists(path))
+            {
                 Path parent = path.getParent();
-                if (parent != null) {
+                if (parent != null)
+                {
                     Files.createDirectories(parent);
                 }
                 Files.createFile(path);
             }
-        } catch (IOException e) {
+        }
+        catch (IOException e)
+        {
             throw new RuntimeException("Failed to create file: " + filePath, e);
         }
     }
 
-    private void ensureFilesExist(String... filePaths) {
-        for (String filePath : filePaths) {
+    private void ensureFilesExist(String... filePaths)
+    {
+        for (String filePath : filePaths)
+        {
             ensureFileExists(filePath);
         }
     }
 
-    private String getPlanetsFilePath() {
+    private String getPlanetsFilePath()
+    {
         return directoryPath + PLANETS_FILE_NAME;
     }
 
-    private String getExplorersFilePath() {
+    private String getExplorersFilePath()
+    {
         return directoryPath + EXPLORERS_FILE_NAME;
     }
 }

@@ -38,7 +38,7 @@ public class AddPlanetViewModel {
                 hasLife.get()
             );
             planetService.createPlanet(request);
-            statusMessage.set("Planet submitted (stub): " + request.name());
+            statusMessage.set("Planet submitted: " + request.name());
             name.set("");
             climateDescription.set("");
             distanceFromStarAu.set("");

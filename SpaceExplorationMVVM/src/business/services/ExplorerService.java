@@ -5,6 +5,7 @@ import business.dto.ExplorerListItemDto;
 import business.requests.CreateExplorerRequest;
 import entities.Explorer;
 import persistence.interfaces.ExplorerDAO;
+import persistence.interfaces.PlanetDAO;
 import persistence.interfaces.UnitOfWork;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public class ExplorerService {
     private final ExplorerDAO explorerDAO;
     private final UnitOfWork unitOfWork;
 
-    public ExplorerService(ExplorerDAO explorerDAO, UnitOfWork unitOfWork) {
+    public ExplorerService(ExplorerDAO explorerDAO, PlanetDAO planetDAO, UnitOfWork unitOfWork) {
         this.explorerDAO = explorerDAO;
         this.unitOfWork = unitOfWork;
     }

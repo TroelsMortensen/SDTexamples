@@ -95,22 +95,27 @@ public class AppContext
 
     private PlanetService createPlanetService()
     {
-        return new PlanetService(createPlanetDAO(), createUnitOfWork());
+        UnitOfWork unitOfWork = createUnitOfWork();
+        return new PlanetService(createPlanetDAO(unitOfWork), unitOfWork);
     }
 
     private ExplorerService createExplorerService()
     {
-        return new ExplorerService(createExplorerDAO(), createUnitOfWork());
+        UnitOfWork unitOfWork = createUnitOfWork();
+        ExplorerDAO explorerDAO = createExplorerDAO(unitOfWork);
+        PlanetDAO planetDAO = createPlanetDAO(unitOfWork);
+        return new ExplorerService(explorerDAO, planetDAO, unitOfWork);
     }
 
-    private PlanetDAO createPlanetDAO()
+
+    private PlanetDAO createPlanetDAO(UnitOfWork unitOfWork)
     {
-        return new FilePlanetDAO((FileUnitOfWork) createUnitOfWork());
+        return new FilePlanetDAO((FileUnitOfWork) unitOfWork);
     }
 
-    private ExplorerDAO createExplorerDAO()
+    private ExplorerDAO createExplorerDAO(UnitOfWork unitOfWork)
     {
-        return new FileExplorerDAO((FileUnitOfWork) createUnitOfWork());
+        return new FileExplorerDAO((FileUnitOfWork) unitOfWork);
     }
 
     private UnitOfWork createUnitOfWork()
